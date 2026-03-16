@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember and Crumb - Where Every Sip Tells a Story</title>
+  <meta name="description" content="Ember and Crumb is a premium artisan cafe in India specializing in hand-rolled croissants, single-origin coffee, and seasonal desserts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:wght@400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="transition-line" id="transitionLine"></div>
+
+  <!-- HERO -->
+  <div class="hero-wrapper" id="heroWrapper">
+    <section class="hero" id="hero">
+      <nav class="nav" id="nav">
+        <a href="#hero" class="nav-logo" id="navLogo">
+          <svg width="26" height="32" viewBox="0 0 28 34" fill="none">
+            <path d="M14 2C14 2 6 10 6 18C6 22.4 9.6 26 14 26C18.4 26 22 22.4 22 18C22 14 18 10 18 10C18 10 20 14 16 16C16 16 18 8 14 2Z" fill="#c9935a"/>
+            <path d="M14 20C14 20 10 16 12 12C12 12 11 16 14 18C14 18 17 16 16 12C18 16 14 20 14 20Z" fill="#d4622a"/>
+            <ellipse cx="14" cy="28" rx="5" ry="4" fill="#c9935a" opacity="0.4"/>
+          </svg>
+          <span>EMBER &amp; CRUMB</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#hero" class="nav-link">Home</a></li>
+          <li><a href="#menu" class="nav-link">Menu</a></li>
+          <li><a href="#story" class="nav-link">Our Story</a></li>
+          <li><a href="#reservations" class="nav-link">Reservations</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        </ul>
+        <a href="#reservations" class="nav-cta btn-ghost" id="navCta">RESERVE A TABLE</a>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </nav>
+
+      <div class="hero-inner">
+        <div class="hero-left">
+          <p class="eyebrow hero-eyebrow">Est. 2024 &middot; Artisan Caf&eacute; &middot; India</p>
+          <h1 class="hero-h1">
+            <span class="hero-line">Where Warmth</span>
+            <span class="hero-line">Meets <em class="hero-italic">Flavor</em></span>
+            <span class="hero-line">&amp; Every Bite Lingers</span>
+          </h1>
+          <p class="hero-sub">Hand-rolled croissants, single-origin coffee, and seasonal desserts crafted for moments that matter.</p>
+          <div class="hero-cta-row">
+            <a href="#menu" class="btn-filled">EXPLORE THE MENU</a>
+            <a href="#story" class="text-link">OUR STORY <span class="arrow">&#8594;</span></a>
+          </div>
+          <div class="rating-badge"><span class="star-icon">&#9733;</span> 4.9 &nbsp;&middot;&nbsp; 200+ Happy Couples</div>
+        </div>
+
+        <div class="hero-right">
+          <div class="float-decor" aria-hidden="true">
+            <svg class="deco deco-bean d1" viewBox="0 0 24 24" width="20" height="20"><ellipse cx="12" cy="12" rx="9" ry="5" fill="#c9935a" opacity="0.6" transform="rotate(30 12 12)"/><path d="M12 7Q14 12 12 17" stroke="#1a1208" stroke-width="1.5" fill="none"/></svg>
+            <svg class="deco deco-bean d2" viewBox="0 0 24 24" width="14" height="14"><ellipse cx="12" cy="12" rx="9" ry="5" fill="#c9935a" opacity="0.4" transform="rotate(-20 12 12)"/><path d="M12 7Q14 12 12 17" stroke="#1a1208" stroke-width="1.5" fill="none"/></svg>
+            <svg class="deco deco-bean d3" viewBox="0 0 24 24" width="18" height="18"><ellipse cx="12" cy="12" rx="9" ry="5" fill="#c9935a" opacity="0.5" transform="rotate(50 12 12)"/><path d="M12 7Q14 12 12 17" stroke="#1a1208" stroke-width="1.5" fill="none"/></svg>
+            <svg class="deco deco-leaf l1" viewBox="0 0 20 30" width="16" height="24"><path d="M10 28C10 28 2 18 4 10C6 2 10 2 10 2C10 2 14 2 16 10C18 18 10 28 10 28Z" fill="#c9935a" opacity="0.3"/></svg>
+            <svg class="deco deco-leaf l2" viewBox="0 0 20 30" width="11" height="16"><path d="M10 28C10 28 2 18 4 10C6 2 10 2 10 2C10 2 14 2 16 10C18 18 10 28 10 28Z" fill="#c9935a" opacity="0.2"/></svg>
+            <svg class="deco deco-star s1" viewBox="0 0 20 20" width="16" height="16"><path d="M10 2L12 8L18 8L13 12L15 18L10 14L5 18L7 12L2 8L8 8Z" fill="#c9935a" opacity="0.5"/></svg>
+            <svg class="deco deco-star s2" viewBox="0 0 20 20" width="10" height="10"><path d="M10 2L12 8L18 8L13 12L15 18L10 14L5 18L7 12L2 8L8 8Z" fill="#e8b87d" opacity="0.4"/></svg>
+            <svg class="deco deco-star s3" viewBox="0 0 20 20" width="12" height="12"><path d="M10 2L12 8L18 8L13 12L15 18L10 14L5 18L7 12L2 8L8 8Z" fill="#c9935a" opacity="0.35"/></svg>
+          </div>
+          <div class="hero-img-wrap img-top" id="heroImg1">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Artisan coffee latte art" loading="eager">
+          </div>
+          <div class="hero-img-wrap img-mid" id="heroImg2">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80" alt="Freshly baked croissant" loading="eager">
+          </div>
+          <div class="hero-img-wrap img-bot" id="heroImg3">
+            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&q=80" alt="Warm cafe interior" loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MARQUEE -->
+  <section class="marquee-section" id="marqueeSection">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span>FRESHLY BAKED</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>HAND CRAFTED COFFEE</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>SEASONAL DESSERTS</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>DATE NIGHT READY</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>EMBER &amp; CRUMB</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>ARTISAN CROISSANTS</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+      </div>
+      <div class="marquee-content" aria-hidden="true">
+        <span>FRESHLY BAKED</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>HAND CRAFTED COFFEE</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>SEASONAL DESSERTS</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>DATE NIGHT READY</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>EMBER &amp; CRUMB</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+        <span>ARTISAN CROISSANTS</span><svg class="marquee-flame" viewBox="0 0 24 30" width="14" height="18"><path d="M12 2C12 2 5 9 5 16C5 20 8.1 23 12 23C15.9 23 19 20 19 16C19 12 15 9 15 9C15 9 17 13 13.5 15C13.5 15 15.5 7 12 2Z" fill="#1a1208"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="story-section" id="story">
+    <div class="story-inner container">
+      <div class="story-img-col">
+        <div class="story-img-main" id="storyImgMain">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=80" alt="Cafe interior warm lighting" loading="lazy">
+          <div class="img-amber-overlay"></div>
+        </div>
+        <div class="story-img-secondary" id="storyImgSecondary">
+          <img src="https://images.unsplash.com/photo-1464979681340-bdd28a61699e?w=400&q=80" alt="Coffee and croissant" loading="lazy">
+          <div class="img-amber-overlay"></div>
+        </div>
+      </div>
+      <div class="story-content">
+        <p class="section-label">OUR STORY</p>
+        <h2 class="story-h2"><em>Born from a love of slow mornings and honest food</em></h2>
+        <p class="story-body">Ember &amp; Crumb was born from a shared dream between two people who believed a caf&eacute; could be something more &mdash; a space where every candle, every cup, and every crumb felt intentional.</p>
+        <p class="story-body">Our croissants are rolled by hand at 4am, so they&apos;re still warm when you arrive. Our coffee is single-origin, sourced directly from the misty hill estates of Coorg and Wayanad.</p>
+        <p class="story-body">Ember &amp; Crumb is not just a caf&eacute;. It is a ritual. A place you return to when you want to feel something.</p>
+        <div class="story-divider"></div>
+        <div class="story-stats">
+          <div class="stat-item">
+            <div class="stat-num-row"><span class="stat-num" data-target="4.9" data-decimals="1">4.9</span><span class="stat-star">&#9733;</span></div>
+            <p class="stat-label">Rating</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num-row"><span class="stat-num" data-target="3" data-decimals="0">3</span></div>
+            <p class="stat-label">Signature Brews</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num-row"><span class="stat-text">Daily</span></div>
+            <p class="stat-label">Baked Fresh</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">WHAT WE SERVE</p>
+        <h2 class="menu-h2"><em>Crafted for the Senses</em></h2>
+      </div>
+      <div class="menu-tabs" id="menuTabs">
+        <button class="tab-btn active" data-filter="all">ALL</button>
+        <button class="tab-btn" data-filter="coffee">COFFEE</button>
+        <button class="tab-btn" data-filter="croissants">CROISSANTS</button>
+        <button class="tab-btn" data-filter="desserts">DESSERTS</button>
+        <button class="tab-btn" data-filter="seasonal">SEASONAL</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <div class="menu-card" data-category="croissants">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Brown Butter Croissant" loading="lazy"><div class="card-img-overlay"></div></div>
+          <div class="card-content"><h3 class="card-title">Brown Butter Croissant</h3><p class="card-desc">Freshly baked at dawn, layered with precision</p><span class="card-price">&#8377;180</span></div>
+        </div>
+        <div class="menu-card" data-category="coffee">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Ember Cold Brew" loading="lazy"><div class="card-img-overlay"></div></div>
+          <div class="card-content"><h3 class="card-title">Ember Cold Brew</h3><p class="card-desc">Single-origin, 24hr steep, served over crystal ice</p><span class="card-price">&#8377;220</span></div>
+        </div>
+        <div class="menu-card" data-category="seasonal">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Seasonal Fruit Tart" loading="lazy"><div class="card-img-overlay"></div></div>
+          <div class="card-content"><h3 class="card-title">Seasonal Fruit Tart</h3><p class="card-desc">Changes with the harvest, always perfect</p><span class="card-price">&#8377;250</span></div>
+        </div>
+        <div class="menu-card" data-category="coffee">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1545665277-bd80d9889de5?w=600&q=80" alt="Cardamom Latte" loading="lazy"><div class="card-img-overlay"></div></div>
+          <div class="card-content"><h3 class="card-title">Cardamom Latte</h3><p class="card-desc">Indian spice meets Italian craft</p><span class="card-price">&#8377;195</span></div>
+        </div>
+        <div class="menu-card" data-category="croissants">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Almond Kouign-Amann" loading="lazy"><div class="card-img-overlay"></div></div>
+          <div class="card-content"><h3 class="card-title">Almond Kouign-Amann</h3><p class="card-desc">Caramelized, flaky, dangerously good</p><span class="card-price">&#8377;210</span></div>
+        </div>
+        <div class="menu-card" data-category="desserts">
+          <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=600&q=80" alt="Saffron Affogato" loading="lazy"><div class="card-img-overlay"></div></div>
+          <div class="card-content"><h3 class="card-title">Saffron Affogato</h3><p class="card-desc">Vanilla bean gelato drowned in espresso &amp; saffron</p><span class="card-price">&#8377;280</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience-section" id="experience">
+    <div class="experience-inner">
+      <div class="exp-text-col">
+        <div class="exp-progress-line"><div class="exp-progress-fill" id="expProgressFill"></div></div>
+        <div class="exp-panels-wrap" id="expPanels">
+          <div class="exp-panel active" data-panel="0">
+            <span class="exp-num">01</span>
+            <p class="section-label">THE GOLDEN HOUR</p>
+            <h3 class="exp-h3"><em>Morning light through caf&eacute; glass</em></h3>
+            <p class="exp-body">There&apos;s a particular kind of peace that belongs to early mornings at Ember &amp; Crumb. The first light filters through linen curtains, your coffee is still steaming, and the world outside hasn&apos;t started rushing yet.</p>
+          </div>
+          <div class="exp-panel" data-panel="1">
+            <span class="exp-num">02</span>
+            <p class="section-label">THE EVENING RITUAL</p>
+            <h3 class="exp-h3"><em>Where candlelight meets conversation</em></h3>
+            <p class="exp-body">As the sun dips low, the caf&eacute; transforms. Candles flicker on copper tables, desserts arrive warm from the oven, and time slows. Evening at Ember &amp; Crumb is designed for conversations that need no hurry.</p>
+          </div>
+          <div class="exp-panel" data-panel="2">
+            <span class="exp-num">03</span>
+            <p class="section-label">THE LAST BITE</p>
+            <h3 class="exp-h3"><em>The thing you&apos;ll think about on the drive home</em></h3>
+            <p class="exp-body">It&apos;s never just one thing. It&apos;s the saffron still lingering. The croissant flake on your sleeve. The way they remembered your name. That&apos;s the last bite &mdash; not food, but feeling.</p>
+          </div>
+        </div>
+      </div>
+      <div class="exp-img-col" id="expImgCol">
+        <div class="exp-image active" data-img="0">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&q=80" alt="Morning golden hour" loading="lazy">
+          <div class="exp-img-grain"></div>
+        </div>
+        <div class="exp-image" data-img="1">
+          <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=900&q=80" alt="Evening candlelit" loading="lazy">
+          <div class="exp-img-grain"></div>
+        </div>
+        <div class="exp-image" data-img="2">
+          <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=900&q=80" alt="Dessert close up" loading="lazy">
+          <div class="exp-img-grain"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATIONS -->
+  <section class="reservations-section" id="reservations">
+    <div class="reservations-bg-img"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1400&q=80" alt="Cafe interior" loading="lazy"></div>
+    <div class="container">
+      <div class="reservations-content">
+        <div class="section-header">
+          <p class="section-label">RESERVE YOUR MOMENT</p>
+          <h2 class="res-h2"><em>Plan Your Perfect Evening</em></h2>
+          <p class="res-sub">Whether it&apos;s a first date or a cherished anniversary, we&apos;ll make it unforgettable.</p>
+        </div>
+        <form class="res-form" id="resForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group"><input type="text" id="resName" placeholder=" " required><label for="resName">YOUR NAME</label></div>
+            <div class="form-group"><input type="text" id="resContact" placeholder=" " required><label for="resContact">PHONE / EMAIL</label></div>
+            <div class="form-group"><input type="date" id="resDate" placeholder=" " required><label for="resDate">DATE</label></div>
+            <div class="form-group">
+              <select id="resGuests" required><option value="" disabled selected></option><option value="2">2 Guests</option><option value="3">3 Guests</option><option value="4">4 Guests</option><option value="5">5+ Guests</option></select>
+              <label for="resGuests">GUESTS</label>
+            </div>
+          </div>
+          <div class="form-group form-full"><textarea id="resRequest" rows="4" placeholder=" "></textarea><label for="resRequest">SPECIAL REQUEST</label></div>
+          <button type="submit" class="btn-confirm" id="resSubmit">
+            <span class="btn-text">CONFIRM MY TABLE</span>
+            <span class="btn-success" id="btnSuccess"><svg width="20" height="20" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" stroke="#1a1208" stroke-width="1.5" fill="none"/><path d="M6 11.5L9.5 15L16 8" stroke="#1a1208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Reserved!</span>
+          </button>
+        </form>
+        <div class="res-hours"><span>MON&ndash;FRI: 8:00 AM &ndash; 11:00 PM</span><span class="hours-dot">&middot;</span><span>SAT&ndash;SUN: 9:00 AM &ndash; 12:00 AM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">GALLERY</p>
+        <h2 class="gallery-h2">Moments Worth <em>Savoring</em></h2>
+      </div>
+      <div class="masonry-grid" id="masonryGrid">
+        <div class="masonry-item tall" data-dir="left"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Coffee art" loading="lazy"><div class="masonry-overlay"></div></div>
+        <div class="masonry-item" data-dir="bottom"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Croissant" loading="lazy"><div class="masonry-overlay"></div></div>
+        <div class="masonry-item tall" data-dir="scale"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Cafe ambiance" loading="lazy"><div class="masonry-overlay"></div></div>
+        <div class="masonry-item wide" data-dir="bottom"><img src="https://images.unsplash.com/photo-1464979681340-bdd28a61699e?w=700&q=80" alt="Coffee pastry" loading="lazy"><div class="masonry-overlay"></div></div>
+        <div class="masonry-item" data-dir="left"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Pastry" loading="lazy"><div class="masonry-overlay"></div></div>
+        <div class="masonry-item" data-dir="scale"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Iced coffee" loading="lazy"><div class="masonry-overlay"></div></div>
+        <div class="masonry-item wide" data-dir="bottom"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80" alt="Cafe morning" loading="lazy"><div class="masonry-overlay"></div></div>
+        <div class="masonry-item" data-dir="left"><img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=600&q=80" alt="Dessert" loading="lazy"><div class="masonry-overlay"></div></div>
+      </div>
+      <div class="filmstrip-wrap"><div class="filmstrip" id="filmstrip">
+        <div class="film-img"><img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=800&q=80" alt="Evening cafe" loading="lazy"></div>
+        <div class="film-img"><img src="https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=800&q=80" alt="Affogato" loading="lazy"></div>
+        <div class="film-img"><img src="https://images.unsplash.com/photo-1545665277-bd80d9889de5?w=800&q=80" alt="Latte art" loading="lazy"></div>
+        <div class="film-img"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Baked goods" loading="lazy"></div>
+        <div class="film-img"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Cafe table" loading="lazy"></div>
+      </div></div>
+      <p class="filmstrip-hint">&larr; drag to explore &rarr;</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">LOVE NOTES</p>
+        <h2 class="test-h2">Guests Who <em>Stayed a Little Longer</em></h2>
+      </div>
+      <div class="test-carousel" id="testCarousel">
+        <div class="test-track" id="testTrack">
+          <div class="test-card"><span class="test-quote-mark">"</span><p class="test-quote">We came for coffee and stayed for hours. Ember &amp; Crumb feels like a secret only we know.</p><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="test-attr">&mdash; ARJUN &amp; MEERA, BANGALORE</p></div>
+          <div class="test-card"><span class="test-quote-mark">"</span><p class="test-quote">The brown butter croissant is the best thing I have eaten in India. Period.</p><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="test-attr">&mdash; SNEHA, MUMBAI</p></div>
+          <div class="test-card"><span class="test-quote-mark">"</span><p class="test-quote">Proposed here. She said yes. The saffron affogato sealed the deal.</p><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="test-attr">&mdash; KARAN &amp; POOJA, DELHI</p></div>
+          <div class="test-card"><span class="test-quote-mark">"</span><p class="test-quote">We came for coffee and stayed for hours. Ember &amp; Crumb feels like a secret only we know.</p><div class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="test-attr">&mdash; ARJUN &amp; MEERA, BANGALORE</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="newsletter-bg"><img src="https://images.unsplash.com/photo-1446330954953-99e5a96ecb78?w=1400&q=80" alt="Dark botanical" loading="lazy"></div>
+    <div class="newsletter-overlay"></div>
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-left">
+          <h2 class="newsletter-h2">Stay in the <em>Loop</em></h2>
+          <p class="newsletter-body">Be first to know about seasonal menus, special evenings, and moments worth savoring.</p>
+        </div>
+        <div class="newsletter-right">
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" class="newsletter-input" placeholder="YOUR EMAIL ADDRESS" required>
+            <button type="submit" class="btn-subscribe">SUBSCRIBE</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="footer-top-line"></div>
+      <div class="footer-logo-wrap">
+        <svg width="22" height="28" viewBox="0 0 28 34" fill="none"><path d="M14 2C14 2 6 10 6 18C6 22.4 9.6 26 14 26C18.4 26 22 22.4 22 18C22 14 18 10 18 10C18 10 20 14 16 16C16 16 18 8 14 2Z" fill="#c9935a"/><path d="M14 20C14 20 10 16 12 12C12 12 11 16 14 18C14 18 17 16 16 12C18 16 14 20 14 20Z" fill="#d4622a"/><ellipse cx="14" cy="28" rx="5" ry="4" fill="#c9935a" opacity="0.4"/></svg>
+        <span class="footer-brand">EMBER &amp; CRUMB</span>
+      </div>
+      <div class="footer-top-line"></div>
+    </div>
+    <div class="footer-grid container">
+      <div class="footer-col">
+        <h4 class="footer-col-title">Find Us</h4>
+        <p>12, The Lane, Bandra West</p><p>Mumbai, Maharashtra 400050</p><p>India</p>
+      </div>
+      <div class="footer-col footer-col-center">
+        <h4 class="footer-col-title">Hours</h4>
+        <p>MON&ndash;FRI: 8:00 AM &ndash; 11:00 PM</p><p>SAT&ndash;SUN: 9:00 AM &ndash; 12:00 AM</p>
+      </div>
+      <div class="footer-col footer-col-right">
+        <h4 class="footer-col-title">Connect</h4>
+        <p><a href="mailto:hello@emberandcrumb.in">hello@emberandcrumb.in</a></p>
+        <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+        <p><a href="#">@ember.crumb</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p class="footer-copy">&copy; 2024 Ember &amp; Crumb. All rights reserved.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="social-icon" aria-label="Maps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <button class="mobile-nav-close" id="mobileNavClose">&#10005;</button>
+    <nav class="mobile-nav-links">
+      <a href="#hero">Home</a><a href="#menu">Menu</a><a href="#story">Our Story</a>
+      <a href="#reservations">Reservations</a><a href="#gallery">Gallery</a>
+      <a href="#reservations" class="mobile-nav-cta">RESERVE A TABLE</a>
+    </nav>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
